@@ -15,7 +15,7 @@ NRP berakhiran 1, sehingga variabel yang diselidiki adalah ukuran input 320, 640
 | Path | Isi |
 |---|---|
 | `segmentasi_instance_indoor.ipynb` | Notebook Kaggle untuk unduh data, training, evaluasi, domain shift, analisis kegagalan, dan eksperimen pembuktian |
-| `demo_inferensi.ipynb` | Demo inferensi satu foto baru dengan ambang skor dan ukuran input yang bisa diubah |
+| `demo_inferensi.ipynb` | Demo inferensi satu foto baru dengan ambang skor yang bisa diubah, model yang dilatih pada input 320/640/960, AP per kelas, dan tabel hasil |
 | `Hasil_dan_Analisis.md` | Tabel hasil, variabel NRP, domain shift, pengecekan hipotesis, dan 5 studi kasus kegagalan |
 | `logs/` | Log asli commit Kaggle versi 1 (gagal di Mask R-CNN), versi 2 (training), versi 3 (evaluasi foto sendiri), dan versi 4 (training variabel NRP untuk YOLOv8 dan Mask R-CNN) |
 | `hasil_kaggle_v2/` | `results.csv` setiap run, tabel evaluasi, waktu GPU, dan grafik dari versi 2 (tanpa bobot) |

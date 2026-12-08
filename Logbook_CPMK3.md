@@ -24,11 +24,14 @@ Catat setiap kendala dan keputusan pada hari kejadian, termasuk yang tampak keci
 | 25-11-2026 | Memeriksa ulang anotasi foto sendiri | 16 boneka berlabel `toy` padahal kelas yang sesuai di dataset adalah `teddy bear`, dan beberapa kaki kursi serta kaki meja tercatat sebagai objek terpisah | Label boneka diganti ke `teddy bear` dan potongan kaki dihapus, sehingga anotasi menjadi 555 objek. Versi baru dibuat di Roboflow agar versi lama tetap bisa dibandingkan | Roboflow `tes-ruangan-sendiri` versi 3 |
 | 25-11-2026 | Melengkapi variabel NRP (commit Kaggle versi 4) | Sebelumnya hanya YOLO11n-seg yang dilatih pada tiga ukuran, sedangkan komponen 2 meminta tabel dan grafik untuk ketiga model | YOLOv8n-seg dan Mask R-CNN dilatih pada 320 dan 960 dengan batas 1 jam GPU per run. Lima model lama dipulihkan dari output versi 3 tanpa training, lalu semua evaluasi diulang dengan anotasi versi 3 | `logs/kaggle_v4_log.txt` baris 105–117 (training dilewati), 119 (M1 320), 1590 (M1 960), 2730–2735 (waktu GPU) |
 | 25-11-2026 | Membaca hasil versi 4 | Ukuran 320 paling buruk untuk ketiga model. Di foto sendiri 960 terbaik untuk YOLO11 dan Mask R-CNN, tetapi YOLOv8 turun di 960 dan foto sulit terbaik di 640. Mask R-CNN 960 hanya sempat 27 epoch dalam 1 jam | Analisis NRP ditulis ulang untuk ketiga model. Batas epoch Mask R-CNN 960 dicatat sebagai keterbatasan karena nilainya kemungkinan masih bisa naik | `hasil_kaggle_v4/`, `Hasil_dan_Analisis.md` bagian 2 |
+| 08-12-2026 | Memperbarui notebook demo dan dataset Kaggle `hasil-cpmk3` | Dataset demo masih berisi hasil versi 2, sehingga AP per kelas di demo hanya untuk test asli dan ukuran input 320/960 masih memakai model 640 | Dataset diganti dengan hasil versi 4 beserta bobot kesembilan model. Demo kini memakai model yang dilatih pada ukuran input yang dipilih, dan ditambah fungsi `tabel()` serta `tabel_nrp()` | `demo_inferensi.ipynb`, dataset Kaggle `hasil-cpmk3` versi terbaru |
 |  |  |  |  |  |
 
 ## Hipotesis
 
 Ditulis 25-11-2026, sesudah training versi 2 dan sesudah melihat hasil di test set asli, tetapi **sebelum** evaluasi test set sendiri dijalankan. Hasil yang sudah diketahui saat menulis adalah mask mAP50-95 di test set asli, yaitu M1 0,067, M2 0,079, dan M3 0,084, serta YOLO11n-seg 0,055 pada input 320 dan 0,082 pada input 960.
+
+Dugaan awalnya sudah terpikir saat memilih model pada 17-11-2026, yaitu Mask R-CNN akan lebih baik pada objek kecil karena mask dibuat per objek dan foto gelap akan paling menyulitkan, tetapi saat itu belum ditulis. Versi tertulis di bawah dibuat 25-11-2026 dan dirinci dengan pengetahuan yang sudah ada pada tanggal itu.
 
 | No | Hipotesis | Alasan dari arsitektur | Cara menguji |
 |---|---|---|---|
